@@ -1,6 +1,6 @@
-## Padrões (Convenções)
-### 1. Nomenclatura
-#### 1.1. Controllers e Rotas
+# Padrões (Convenções)
+## 1. Nomenclatura
+### 1.1. Controllers e Rotas
 Por conta da utilização do nome do controller na criação das rotas mágicas do CodeIgniter
 os nomes dos controllers recebem os nomes dos objetos a serem utilizados.
 
@@ -18,7 +18,7 @@ class Curso extends CI_Controller {
 }
 ````
 
-#### 1.2 Nomes das funções no controller
+### 1.2 Nomes das funções no controller
 - **index**: Lista de resultados, página inicial;
 - **cadastrar**: Formulário de cadastro;
 - **salvar**: Método que gera o modelo com base no formuário e salva no banco;
@@ -47,8 +47,8 @@ class FPA extends CI_Controller {
 
 ****
 
-### 2. Modelos e Banco de Dados
-#### 2.1 Tabelas e nome de modelos
+## 2. Modelos e Banco de Dados
+### 2.1 Tabelas e nome de modelos
 O nome dos modelos devem seguir o padrão **Tabela_Model**, isso garante que alguma
 outra classe sobrescreva ou seja sobrescrita pelo modelo.
 E para que o Eloquent (ORM) não gere o nome da tabela para busca, o padrão dele
@@ -68,13 +68,13 @@ Algumas regras utilizadas:
  - Nome de campos e tabelas em **MINÚSCULO** e utilizando **snake_case**:  
  **Ex:** `cursos_semestres` e `curso_id`;
 
-## 2.2 Chaves primárias
+### 2.2 Chaves primárias
 O Eloquent se utiliza das chaves primárias sendo apenas `id`, podem ser
 alterados como o nome da tabela, porém recomenda-se manter apenas `id` no banco
 para evitar erros de digitação.  
 **Obs:** O Eloquent NÃO aceita chave primária composta;
 
-#### 2.3 Chaves estrangeiras
+### 2.3 Chaves estrangeiras
 Mais um caso onde entra a diminuição de erros de digitação e diminuição de escrita
 de código por convenção.  
 O Eloquent utiliza chaves estrangeiras definidas como 'tabela_id', não sendo necessário
@@ -82,7 +82,7 @@ informá-las ao criar uma relação no modelo.
 **Ex:** Um horário pertence a um turno, logo a tabela `horario` tem como chave estrangeira
 `turno_id`, esta chave sendo no **SINGULAR**;
 
-#### 2.4 Data de criação/atualização
+### 2.4 Data de criação/atualização
 Um modelo Eloquent já busca por padrão 2 campos na tabela, sendo eles o `created_at`
 e o `updates_at`, caso não os utilize no banco eles devem ser removidos dizendo que
 não os quer utilizar pelo atributo **'timestamps'**:
